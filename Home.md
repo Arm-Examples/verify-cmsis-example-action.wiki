@@ -82,6 +82,17 @@ It should be noted that any logs for GitHub actions will only be kept for 7 days
 
 ![part7](./part7.jpg)
 
+## Interpretting the output of a failing workflow
+
+There are three cases where a job might fail:
+
+* **The job fails because the project is not compliant with CMSIS:** In this case, on the summary (main page) of the workflow run there will be a box summarising the errors that were recieved when running the job:
+  ![summary](./summary.jpg)
+  More information can be found by in the job logs by clicking the error in the `Annotations` section of the summary.
+* **The job fails due to invalid options be supplied to the tool (e.g. no token is provided)**: In this case the summary may be empty and you will need to look ath the logs. If you see an error where the number is between `400` and `499` then it suggests that the error is on the user side. There should be a message providing some insight to the cause of the issue. If the error is confusing, contact the maintainers of the action.
+  ![error](./error.jpg)
+* **The job fails due to external factors:** If there is no error summary and when going into the logs you see errors like `API call error (500)` then there is a problem with the services themselves and you should contact the maintainers of the action.
+
 ## Adding a badge to your repository
 
 If you want a badge that lets users know whether this CI passes:
